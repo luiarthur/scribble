@@ -93,6 +93,9 @@ const Keyboard = (() => {
         ctx.fillRect(x, 0, bw, blackH);
         ctx.globalAlpha = 1;
       }
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 0.5, 0.5, bw - 1, blackH - 1);
     }
   }
 
