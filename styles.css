@@ -6,7 +6,8 @@
   --fg-faint: #666666;
   --slider-blue: #0075ff;
   /* --accent: #e8722a; */
-  --accent: var(--slider-blue);
+  /*--accent: var(--slider-blue);*/
+  --accent: #5df542;
   --error: #b00020;
   --border: #111111;
   --border-light: #cccccc;
