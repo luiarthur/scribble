@@ -1,8 +1,15 @@
 'use strict';
+
+function get_style_var(field) {
+  // Access the :root element (which corresponds to document.documentElement)
+  const rootStyles = getComputedStyle(document.documentElement);
+  return rootStyles.getPropertyValue(field).trim();
+}
+
 const Keyboard = (() => {
   const MIDI_MIN = 21, MIDI_MAX = 108;
   const KEY_H = 100;
-  const ACCENT = '#e8722a';
+  const ACCENT = get_style_var('--accent');
 
   const whites = [];
   for (let m = MIDI_MIN; m <= MIDI_MAX; m++) if (!Pitch.isBlack(m)) whites.push(m);
