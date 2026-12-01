@@ -1,0 +1,9 @@
+{
+  "name": "Scribble — Audio Piano Visualizer",
+  "short_name": "Scribble",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "description": "Load an audio file and see the likely notes light up on a piano."
+}

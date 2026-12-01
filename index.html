@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Scribble — Audio Piano Visualizer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>Scribble</h1>
+  <p class="tagline">Load an audio file and watch the notes light up.</p>
+
+  <section class="controls" aria-label="Load audio">
+    <label class="file-btn">
+      Choose file
+      <input id="fileInput" type="file" accept="audio/*,.mp3,.wav" hidden>
+    </label>
+    <span class="or">or</span>
+    <form id="urlForm" class="url-form">
+      <input id="urlInput" type="url" placeholder="https://example.com/song.mp3" aria-label="Audio URL">
+      <button type="submit">Load URL</button>
+    </form>
+  </section>
+
+  <p id="status" role="status" aria-live="polite">No audio loaded.</p>
+
+  <section class="transport" aria-label="Playback">
+    <button id="playPause" disabled>Play</button>
+    <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" disabled>
+    <span id="timeDisplay">0:00 / 0:00</span>
+    <label class="volume-label" aria-label="Volume"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 6v4h3l4 3.5v-11L5 6H2z"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M11.5 5.5a4 4 0 0 1 0 5M13.6 3.5a7 7 0 0 1 0 9"/></svg><input id="volumeKnob" type="range" min="0" max="100" value="100"></label>
+  </section>
+
+  <section class="tuning" aria-label="Tuning">
+    <label>Sensitivity <input id="sensKnob" type="range" min="0" max="100" value="0"></label>
+    <label>Fade <input id="fadeKnob" type="range" min="50" max="800" value="50"></label>
+    <label>Intensity <input id="gainKnob" type="range" min="0" max="100" value="100"></label>
+    <label>Relativity <input id="relKnob" type="range" min="0" max="100" value="20"></label>
+    <label>Speed <input id="speedKnob" type="range" min="25" max="100" value="100"></label>
+  </section>
+
+  <div class="keyboard-scroll">
+    <canvas id="keyboard" aria-label="Piano keyboard, 88 keys"></canvas>
+  </div>
+
+  <label class="switch-row">
+    <span class="switch-label">Peaks</span>
+    <span class="switch">
+      <input id="peakDebugToggle" type="checkbox" aria-label="Show peaks">
+      <span class="slider"></span>
+    </span>
+  </label>
+  <p id="peakDebug" class="peak-debug" hidden>Peaks will be shown here</p>
+</main>
+<script src="js/pitch.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/audio-engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
