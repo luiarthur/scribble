@@ -4,8 +4,9 @@
   --fg-muted: #333333;
   --fg-subtle: #444444;
   --fg-faint: #666666;
-  --accent: #e8722a;
   --slider-blue: #0075ff;
+  /* --accent: #e8722a; */
+  --accent: var(--slider-blue);
   --error: #b00020;
   --border: #111111;
   --border-light: #cccccc;
